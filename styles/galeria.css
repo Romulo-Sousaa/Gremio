@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(255, 255, 255);
+    font-family: "Rubik", sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Menu de navegação fixo */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 12px 15px;
+    transition: all 0.2s linear;
+}
+
+nav a:hover {
+    background-color: rgb(108, 76, 205);
+    color: #ffffff;
+}
+
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    color: rgb(0, 0, 0);
+    padding: 70px 20px 20px 20px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    z-index: 5;
+}
+
+#img-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 5px 0px;
+}
+
+.participantes {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.participantes:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+    transform: translateX(4px); /* Desliza levemente para a direita */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+aside div img {
+    width: 20%;
+    border-radius: 100%;
+    margin-right: 10px;
+}
+
+h2 {
+    border-top: 3px solid rgb(6, 99, 27);
+    margin-top: 30px;
+    color: rgb(6, 99, 27);
+}
+
+p {
+    font-size: 12px;
+    text-align: center;
+}
+
+.row {
+    padding: 0px 24px 24px 24px;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    margin-top: 45px;
+}
+
+.row main {
+    width: 100%;
+}
+
+/* --- GALERIA ESTILO PINTEREST --- */
+.galeria-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.galeria-pinterest {
+    column-count: 3;        /* 3 colunas no desktop */
+    column-gap: 16px;       /* Espaço horizontal entre as colunas */
+}
+
+/* Cada cartão da foto */
+.caixa-imagem {
+    break-inside: avoid;    /* Não deixa a foto ser cortada ao meio entre colunas */
+    margin-bottom: 16px;    /* Espaço vertical entre uma foto e a de baixo */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    background-color: #f4f4f4;
+}
+
+.caixa-imagem img {
+    width: 100%;            /* Ocupa toda a largura da coluna */
+    height: auto;           /* Altura automática: zero distorção e zero corte */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.caixa-imagem:hover img {
+    transform: scale(1.03); /* Leve zoom ao passar o mouse */
+}
+
+footer {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    background-color: rgb(0, 70, 46);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Responsividade das colunas */
+@media (max-width: 1024px) {
+    .galeria-pinterest {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    aside {
+        position: static;
+        width: 100%;
+        max-height: none;
+        padding-top: 65px;
+    }
+
+    .row {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .galeria-pinterest {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-pinterest {
+        column-count: 1;
+    }
+}

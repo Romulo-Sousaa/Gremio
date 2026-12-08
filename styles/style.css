@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(255, 255, 255);
+    font-family: "Rubik", sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Menu de navegação fixo */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20; /* Acima do aside e do carrossel */
+}
+
+nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 12px 15px;
+    transition: all 0.2s linear;
+}
+
+nav a:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+}
+
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-height: 100vh;   
+    overflow-y: auto;
+    color: rgb(0, 0, 0);
+    padding: 70px 20px 20px 20px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    z-index: 5;
+}
+
+#img-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 5px 0px;
+}
+
+.participantes {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.participantes:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+    transform: translateX(4px); /* Desliza levemente para a direita */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+aside div img {
+    width: 20%;
+    border-radius: 100%;
+    margin-right: 10px;
+}
+
+h2 {
+    border-top: 3px solid rgb(6, 99, 27);
+    margin-top: 30px;
+    color: rgb(6, 99, 27);
+}
+
+p {
+    font-size: 12px;
+    text-align: center;
+}
+
+header {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    background-color: black;              /* Cor de fundo caso sobre espaço nas bordas */
+    background-image: url(../imagens/banner.jpeg);
+    background-size: cover;             /* Enquadra 100% da imagem sem cortar */
+    background-repeat: no-repeat;         /* Evita que a imagem se repita */
+    background-position: center;          /* Centraliza a imagem no espaço */
+    padding: 90px 60px 60px 60px;
+    color: white;
+    text-align: center;
+    height: 350px;
+    margin-top: 45px;
+}
+
+header img {
+    width: 100%;
+    height: auto;
+}
+
+/* Contêiner principal do carrossel */
+.carousel-wrapper {
+    position: relative;
+    width: calc(95% - 280px);
+    max-width: 1080px;
+    aspect-ratio: 1080 / 479;
+    margin: 24px auto 24px calc(280px + ((100% - 280px) * 0.025));
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    background-color: #111;
+}
+
+/* Se o carrossel ficar muito largo em telas grandes, centraliza na área livre */
+@media (min-width: 1420px) {
+    .carousel-wrapper {
+        margin-left: calc(280px + (100% - 280px - 1080px) / 2);
+    }
+}
+
+/* Esconde os radio buttons de controle */
+.carousel-wrapper input[type="radio"] {
+    display: none;
+}
+
+/* Faixa de slides com transição suave (3 slides = 300%) */
+.carousel-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.45s ease-in-out;
+}
+
+/* Cada slide individual (1/3 da faixa = 100% do wrapper) */
+.carousel-slide {
+    position: relative;
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    height: 100%;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Controle de deslizamento sem rolagem da página */
+#radio-1:checked ~ .carousel-track {
+    transform: translateX(0%);
+}
+
+#radio-2:checked ~ .carousel-track {
+    transform: translateX(-33.3333%);
+}
+
+#radio-3:checked ~ .carousel-track {
+    transform: translateX(-66.6666%);
+}
+
+/* Setas de navegação (agora aplicadas às tags <label>) */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 2;
+}
+
+.carousel-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-arrow.prev {
+    left: 16px;
+}
+
+.carousel-arrow.next {
+    right: 16px;
+}
+
+/* Bolinhas de navegação (indicadores) */
+.carousel-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* Trocado de ".carousel-dots a" para ".carousel-dots label" */
+.carousel-dots label {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.carousel-dots label:hover {
+    background-color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* Deixa a bolinha do slide atual acesa e levemente maior */
+#radio-1:checked ~ .carousel-dots label[for="radio-1"],
+#radio-2:checked ~ .carousel-dots label[for="radio-2"],
+#radio-3:checked ~ .carousel-dots label[for="radio-3"] {
+    background-color: #ffffff;
+    transform: scale(1.2);
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+}
+
+.row main {
+    width: 100%;
+    padding: 0px 20px 20px 20px;
+}
+
+article {
+    background-color: rgb(76, 76, 78);
+    color: white;
+    padding: 20px;
+    margin: 20px 0px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.4);
+}
+
+article img {
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+article .autor {
+    font-weight: lighter;
+    margin: 5px 0px 15px 0px;
+}
+
+article h2 {
+    color: #ffffff;
+}
+
+article .description {
+    color: #ffffff;
+    text-align: justify;
+    margin-top: 10px;
+}
+
+footer {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    background-color: rgb(0, 70, 46);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Ajustes para telas pequenas (celulares) */
+@media (max-width: 768px) {
+    aside {
+        position: static;
+        width: 100%;
+        padding-top: 60px;
+    }
+
+    header,
+    .row,
+    footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .carousel-wrapper {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    header img {
+        width: 60%;
+    }
+
+    .carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .carousel-dots {
+        bottom: 10px;
+        gap: 8px;
+    }
+}
