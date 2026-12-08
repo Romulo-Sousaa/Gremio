@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -68,11 +70,14 @@ aside {
     margin-bottom: 20px;
 }
 
+/* Mantém a logo perfeitamente redonda em qualquer tela */
 .logo {
     width: 150px;
     height: 150px;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
+    flex-shrink: 0;
     margin: 5px 0px;
 }
 
@@ -91,19 +96,26 @@ aside {
 .participantes:hover {
     background-color: rgb(6, 99, 27);
     color: #ffffff;
-    transform: translateX(4px); /* Desliza levemente para a direita */
+    transform: translateX(4px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
-aside div img {
-    width: 20%;
-    border-radius: 100%;
+/* Específico para os avatares dos participantes (não afeta a .logo) */
+.participantes img {
+    width: 44px;
+    height: 44px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
     margin-right: 10px;
+    flex-shrink: 0;
 }
 
 h2 {
     border-top: 3px solid rgb(6, 99, 27);
     margin-top: 30px;
+    margin-bottom: 20px;
+    padding-top: 10px;
     color: rgb(6, 99, 27);
 }
 
@@ -113,6 +125,7 @@ p {
 }
 
 .row {
+    flex: 1;
     padding: 0px 24px 24px 24px;
     margin-left: 280px;
     width: calc(100% - 280px);
@@ -131,14 +144,13 @@ p {
 }
 
 .galeria-pinterest {
-    column-count: 3;        /* 3 colunas no desktop */
-    column-gap: 16px;       /* Espaço horizontal entre as colunas */
+    column-count: 3;
+    column-gap: 16px;
 }
 
-/* Cada cartão da foto */
 .caixa-imagem {
-    break-inside: avoid;    /* Não deixa a foto ser cortada ao meio entre colunas */
-    margin-bottom: 16px;    /* Espaço vertical entre uma foto e a de baixo */
+    break-inside: avoid;
+    margin-bottom: 16px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -146,14 +158,14 @@ p {
 }
 
 .caixa-imagem img {
-    width: 100%;            /* Ocupa toda a largura da coluna */
-    height: auto;           /* Altura automática: zero distorção e zero corte */
+    width: 100%;
+    height: auto;
     display: block;
     transition: transform 0.3s ease;
 }
 
 .caixa-imagem:hover img {
-    transform: scale(1.03); /* Leve zoom ao passar o mouse */
+    transform: scale(1.03);
 }
 
 footer {
@@ -165,33 +177,120 @@ footer {
     text-align: center;
 }
 
-/* Responsividade das colunas */
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+/* 1. TABLETS E NOTEBOOKS PEQUENOS (até 1024px) */
 @media (max-width: 1024px) {
+    aside {
+        width: 220px;
+        padding: 65px 15px 15px 15px;
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .row,
+    footer {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+
     .galeria-pinterest {
         column-count: 2;
     }
 }
 
+/* 2. CELULARES E TABLETS RETRATO (até 768px) */
 @media (max-width: 768px) {
     aside {
         position: static;
         width: 100%;
         max-height: none;
-        padding-top: 65px;
+        overflow-y: visible;
+        padding: 65px 20px 20px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #img-perfil {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    aside > h3 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 4px;
+    }
+
+    /* Esconde o nome dos integrantes no celular */
+    .participantes p {
+        display: none;
+    }
+
+    /* Deixa cada participante como um círculo compacto lado a lado */
+    .participantes {
+        width: auto;
+        padding: 4px;
+        margin-top: 0;
+        border-radius: 50%;
+    }
+
+    .participantes:hover {
+        transform: scale(1.08);
+    }
+
+    .participantes img {
+        width: 48px;
+        height: 48px;
+        margin-right: 0;
+    }
+
+    .row,
+    footer {
+        margin-left: 0;
+        width: 100%;
     }
 
     .row {
-        margin-left: 0;
-        width: 100%;
         margin-top: 0;
+        padding: 0 16px 20px 16px;
     }
 
     .galeria-pinterest {
         column-count: 2;
+        column-gap: 12px;
+    }
+
+    .caixa-imagem {
+        margin-bottom: 12px;
     }
 }
 
+/* 3. CELULARES PEQUENOS (até 480px) */
 @media (max-width: 480px) {
+    nav a {
+        padding: 10px 10px;
+        font-size: 14px;
+    }
+
+    .logo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .participantes img {
+        width: 42px;
+        height: 42px;
+    }
+
     .galeria-pinterest {
         column-count: 1;
     }
