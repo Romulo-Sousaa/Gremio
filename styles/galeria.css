@@ -136,7 +136,7 @@ p {
     width: 100%;
 }
 
-/* --- GALERIA ESTILO PINTEREST --- */
+/* --- GALERIA ESTILO PINTEREST COM LEGENDAS --- */
 .galeria-container {
     width: 100%;
     max-width: 1120px;
@@ -150,22 +150,46 @@ p {
 
 .caixa-imagem {
     break-inside: avoid;
-    margin-bottom: 16px;
+    margin: 0 0 16px 0; /* Zera margens padrão da tag <figure> e mantém 16px abaixo */
     border-radius: 12px;
     overflow: hidden;
+    background-color: #ffffff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    background-color: #f4f4f4;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.caixa-imagem:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 .caixa-imagem img {
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 0.3s ease;
 }
 
-.caixa-imagem:hover img {
-    transform: scale(1.03);
+/* Bloco de título e texto abaixo da foto */
+.legenda-imagem {
+    padding: 12px 14px 14px 14px;
+    background-color: #ffffff;
+}
+
+.legenda-imagem h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(6, 99, 27); /* Mesmo verde escuro do título da página */
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.legenda-imagem p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #444444;
+    text-align: left; /* Sobrescreve o text-align: center global dos <p> */
+    margin: 0;
 }
 
 footer {
