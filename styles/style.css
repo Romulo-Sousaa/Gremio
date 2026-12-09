@@ -11,7 +11,7 @@ html {
 }
 
 body {
-    background-color: rgb(255, 255, 255);
+    background-color: #f6f7f8; /* Mesmo fundo suave da página de contatos */
     font-family: "Rubik", sans-serif;
     width: 100%;
     min-height: 100vh;
@@ -46,13 +46,14 @@ nav a:hover {
     color: #ffffff;
 }
 
+/* Barra lateral fixa */
 aside {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
     width: 280px;
-    max-height: 100vh;   
+    max-height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
     color: rgb(0, 0, 0);
@@ -109,31 +110,13 @@ aside {
     flex-shrink: 0;
 }
 
-aside div img {
-    width: 20%;
-    border-radius: 100%;
-    margin-right: 10px;
-}
-
-h2 {
-    border-top: 3px solid rgb(6, 99, 27);
-    margin-top: 30px;
-    padding-top: 10px;
-    color: rgb(6, 99, 27);
-}
-
-div p {
-    font-size: 14px;
-    text-align: justify;
-    margin-top: 5px;
-}
-
 .descricao {
     text-align: center;
+    font-size: 12px;
 }
 
 .pessoas {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: lighter;
 }
 
@@ -152,9 +135,49 @@ header {
     margin-top: 45px;
 }
 
-header img {
+/* =========================================================
+   ÁREA PRINCIPAL (Mesma proporção da página de contatos)
+   ========================================================= */
+.row {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 10px 24px 36px 24px; /* Mesmo padding da página de contatos */
+}
+
+.row main {
     width: 100%;
-    height: auto;
+    max-width: 1120px; /* Mesmo limite de largura da .contato-container */
+    margin: 0 auto;    /* Centraliza o conteúdo e o carrossel na área útil */
+}
+
+main h2 {
+    border-top: 3px solid rgb(6, 99, 27);
+    margin-top: 32px;
+    padding-top: 10px;
+    color: rgb(6, 99, 27);
+    font-size: 1.5rem;
+}
+
+main p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #333333;
+    text-align: justify;
+    margin-top: 10px;
+}
+
+main strong {
+    display: inline-block;
+    margin-top: 14px;
+    color: #1a1a1a;
+}
+
+main p strong {
+    display: inline;
+    margin-top: 0;
 }
 
 li {
@@ -162,16 +185,16 @@ li {
 }
 
 /* =========================================================
-   CARROSSEL DE IMAGENS (100% responsivo dentro do <main>)
+   CARROSSEL DE IMAGENS (Proporcional ao .contato-container)
    ========================================================= */
 .carousel-wrapper {
     position: relative;
     width: 100%;
-    aspect-ratio: 1080 / 479;
-    margin: 24px 0;
+    aspect-ratio: 1080 / 440; /* Proporção levemente mais equilibrada para a largura de 1120px */
+    margin: 24px 0 10px 0;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     background-color: #111;
 }
 
@@ -279,60 +302,18 @@ li {
     transform: scale(1.2);
 }
 
-.row {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    margin-left: 280px;
-    width: calc(100% - 280px);
-}
-
-.row main {
-    width: 100%;
-    padding: 0px 20px 20px 20px;
-}
-
-article {
-    background-color: rgb(76, 76, 78);
-    color: white;
-    padding: 20px;
-    margin: 20px 0px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.4);
-}
-
-article img {
-    width: 100%;
-    margin-bottom: 10px;
-    border-radius: 5px;
-}
-
-article .autor {
-    font-weight: lighter;
-    margin: 5px 0px 15px 0px;
-}
-
-article h2 {
-    color: #ffffff;
-}
-
-article .description {
-    color: #ffffff;
-    text-align: justify;
-    margin-top: 10px;
-}
-
 footer {
     margin-left: 280px;
     width: calc(100% - 280px);
     background-color: rgb(0, 70, 46);
     color: white;
-    padding: 10px;
+    padding: 12px;
     text-align: center;
+    font-size: 13px;
 }
 
 /* =========================================================
-   RESPONSIVIDADE (Tablets e Celulares)
+   RESPONSIVIDADE (Idêntica à página de contatos)
    ========================================================= */
 
 /* 1. TABLETS E NOTEBOOKS PEQUENOS (até 992px) */
@@ -343,8 +324,8 @@ footer {
     }
 
     .logo {
-        width: 115px;
-        height: 115px;
+        width: 120px;
+        height: 120px;
     }
 
     header,
@@ -358,11 +339,6 @@ footer {
         height: 280px;
         padding: 60px 30px 30px 30px;
     }
-
-    .carousel-wrapper {
-        width: 100%;
-        margin: 20px 0;
-    }
 }
 
 /* 2. TABLETS RETRATO E CELULARES GRANDES (até 768px) */
@@ -372,30 +348,41 @@ footer {
         width: 100%;
         max-height: none;
         overflow-y: visible;
-        padding: 65px 20px 20px 20px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        padding: 65px 20px 25px 20px;
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
     }
 
     #img-perfil,
     aside > h3 {
         width: 100%;
+        text-align: center;
+    }
+
+    .participantes p {
+        display: none;
     }
 
     .participantes {
-        width: calc(50% - 6px);
-        margin-top: 0;
+        width: auto;
+        padding: 0;
+        margin: 0;
+        background-color: transparent;
+        border-radius: 50%;
     }
 
-    aside div img {
-        width: 42px;
-        height: 42px;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        flex-shrink: 0;
+    .participantes:hover {
+        background-color: transparent;
+        transform: scale(1.08);
+    }
+
+    aside .participantes img {
+        width: 48px;
+        height: 48px;
+        margin: 0;
     }
 
     header,
@@ -411,9 +398,12 @@ footer {
         padding: 40px 20px;
     }
 
+    .row {
+        padding: 10px 16px 24px 16px;
+    }
+
     .carousel-wrapper {
-        width: 100%;
-        margin: 20px 0;
+        margin: 16px 0 8px 0;
         border-radius: 10px;
     }
 
@@ -436,15 +426,6 @@ footer {
         gap: 8px;
         padding: 4px 10px;
     }
-
-    .row main {
-        padding: 0 15px 15px 15px;
-    }
-
-    article {
-        padding: 16px;
-        margin: 15px 0;
-    }
 }
 
 /* 3. CELULARES PEQUENOS (até 480px) */
@@ -454,13 +435,9 @@ footer {
         font-size: 14px;
     }
 
-    .logo {
-        width: 110px;
-        height: 110px;
-    }
-
-    .participantes {
-        width: 100%;
+    aside .participantes img {
+        width: 42px;
+        height: 42px;
     }
 
     header {
@@ -469,8 +446,7 @@ footer {
     }
 
     .carousel-wrapper {
-        width: 100%;
-        margin: 14px 0;
+        margin: 12px 0 6px 0;
         border-radius: 8px;
     }
 
@@ -485,11 +461,11 @@ footer {
         height: 8px;
     }
 
-    article h2 {
-        font-size: 1.2rem;
+    main h2 {
+        font-size: 1.25rem;
     }
 
-    article .description {
+    main p {
         font-size: 14px;
         text-align: left;
     }
