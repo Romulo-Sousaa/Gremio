@@ -119,3 +119,450 @@ footer {
     padding: 10px;
     text-align: center;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f6f7f8;
+    font-family: "Rubik", sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Menu de navegação fixo */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 12px 15px;
+    transition: all 0.2s linear;
+}
+
+nav a:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+}
+
+/* Barra lateral fixa */
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    color: rgb(0, 0, 0);
+    padding: 70px 20px 20px 20px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    z-index: 5;
+}
+
+#img-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#img-perfil p {
+    font-size: 12px;
+    text-align: center;
+}
+
+.logo {
+    width: 150px;
+    height: 150px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 5px 0;
+}
+
+.participantes {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.participantes:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.participantes img {
+    width: 44px;
+    height: 44px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.participantes p {
+    font-size: 12px;
+}
+
+/* Área principal */
+.row {
+    flex: 1;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    margin-top: 45px;
+    padding: 10px 24px 36px 24px;
+}
+
+.contato-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.secao-contato {
+    margin-top: 28px;
+}
+
+.secao-contato h2 {
+    border-top: 3px solid rgb(6, 99, 27);
+    padding-top: 10px;
+    color: rgb(6, 99, 27);
+    font-size: 1.5rem;
+}
+
+.subtitulo-secao {
+    color: #555555;
+    font-size: 14px;
+    margin: 6px 0 20px 0;
+}
+
+/* --- BLOCO 1: CANAIS OFICIAIS --- */
+.canais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.canal-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid rgb(6, 99, 27);
+}
+
+.canal-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgb(6, 99, 27);
+    background-color: rgba(6, 99, 27, 0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.canal-card h3 {
+    font-size: 18px;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.canal-card p {
+    font-size: 14px;
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* --- BLOCO 2: INTEGRANTES E CARGOS --- */
+.equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.membro-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 16px 20px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.membro-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.membro-card img {
+    width: 96px;
+    height: 96px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgb(6, 99, 27);
+    margin-bottom: 12px;
+}
+
+.cargo-badge {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.membro-card h3 {
+    font-size: 17px;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.membro-card .turma {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 14px;
+}
+
+.membro-links {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.membro-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgb(6, 99, 27);
+    border: 1px solid rgb(6, 99, 27);
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.membro-links a:hover {
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+}
+
+/* --- BLOCO 3: FORMULÁRIO DE OUVIDORIA --- */
+.form-contato {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-linha {
+    display: flex;
+    gap: 16px;
+}
+
+.form-linha .form-grupo {
+    flex: 1;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-grupo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    font-family: "Rubik", sans-serif;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    border-color: rgb(6, 99, 27);
+}
+
+.btn-enviar {
+    align-self: flex-start;
+    background-color: rgb(6, 99, 27);
+    color: #ffffff;
+    font-family: "Rubik", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: rgb(0, 70, 46);
+    transform: translateY(-2px);
+}
+
+footer {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    background-color: rgb(0, 70, 46);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 992px) {
+    aside {
+        width: 220px;
+        padding: 65px 15px 15px 15px;
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .row,
+    footer {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+}
+
+@media (max-width: 768px) {
+    aside {
+        position: static;
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        padding: 65px 20px 25px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+    }
+
+    #img-perfil,
+    aside > h3 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .participantes p {
+        display: none;
+    }
+
+    .participantes {
+        width: auto;
+        padding: 0;
+        margin: 0;
+        background-color: transparent;
+        border-radius: 50%;
+    }
+
+    .participantes:hover {
+        background-color: transparent;
+        transform: scale(1.08);
+    }
+
+    aside .participantes img {
+        width: 48px;
+        height: 48px;
+        margin: 0;
+    }
+
+    .row,
+    footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .row {
+        margin-top: 0;
+        padding: 10px 16px 24px 16px;
+    }
+
+    .form-linha {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    aside .participantes img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .equipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-enviar {
+        width: 100%;
+        text-align: center;
+    }
+}
