@@ -157,6 +157,10 @@ header img {
     height: auto;
 }
 
+li {
+    margin-left: 20px;
+}
+
 /* =========================================================
    CARROSSEL DE IMAGENS (100% responsivo dentro do <main>)
    ========================================================= */
