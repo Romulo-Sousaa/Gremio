@@ -94,6 +94,16 @@ aside {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
+.pessoas {
+    font-size: 14px;
+    font-weight: lighter;
+}
+
+.descricao {
+    text-align: center;
+    font-size: 14px;
+}
+
 aside div img {
     width: 20%;
     border-radius: 100%;

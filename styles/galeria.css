@@ -111,6 +111,16 @@ aside {
     flex-shrink: 0;
 }
 
+.descricao {
+    text-align: center;
+    font-size: 14px;
+}
+
+.pessoas {
+    font-size: 14px;
+    font-weight: lighter;
+}
+
 h2 {
     border-top: 3px solid rgb(6, 99, 27);
     margin-top: 30px;

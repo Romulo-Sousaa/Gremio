@@ -31,7 +31,7 @@ nav {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 20; /* Acima do aside e do carrossel */
+    z-index: 20;
 }
 
 nav a {
@@ -54,6 +54,7 @@ aside {
     width: 280px;
     max-height: 100vh;   
     overflow-y: auto;
+    overflow-x: hidden;
     color: rgb(0, 0, 0);
     padding: 70px 20px 20px 20px;
     background-color: #ffffff;
@@ -72,8 +73,10 @@ aside {
 .logo {
     width: 150px;
     height: 150px;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
+    flex-shrink: 0;
     margin: 5px 0px;
 }
 
@@ -92,8 +95,18 @@ aside {
 .participantes:hover {
     background-color: rgb(6, 99, 27);
     color: #ffffff;
-    transform: translateX(4px); /* Desliza levemente para a direita */
+    transform: translateX(4px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.participantes img {
+    width: 44px;
+    height: 44px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
 }
 
 aside div img {
@@ -105,22 +118,33 @@ aside div img {
 h2 {
     border-top: 3px solid rgb(6, 99, 27);
     margin-top: 30px;
+    padding-top: 10px;
     color: rgb(6, 99, 27);
 }
 
-p {
-    font-size: 12px;
+div p {
+    font-size: 14px;
+    text-align: justify;
+    margin-top: 5px;
+}
+
+.descricao {
     text-align: center;
+}
+
+.pessoas {
+    font-size: 14px;
+    font-weight: lighter;
 }
 
 header {
     margin-left: 280px;
     width: calc(100% - 280px);
-    background-color: black;              /* Cor de fundo caso sobre espaço nas bordas */
+    background-color: black;
     background-image: url(../imagens/banner.jpeg);
-    background-size: cover;             /* Enquadra 100% da imagem sem cortar */
-    background-repeat: no-repeat;         /* Evita que a imagem se repita */
-    background-position: center;          /* Centraliza a imagem no espaço */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
     padding: 90px 60px 60px 60px;
     color: white;
     text-align: center;
@@ -133,32 +157,24 @@ header img {
     height: auto;
 }
 
-/* Contêiner principal do carrossel */
+/* =========================================================
+   CARROSSEL DE IMAGENS (100% responsivo dentro do <main>)
+   ========================================================= */
 .carousel-wrapper {
     position: relative;
-    width: calc(95% - 280px);
-    max-width: 1080px;
+    width: 100%;
     aspect-ratio: 1080 / 479;
-    margin: 24px auto 24px calc(280px + ((100% - 280px) * 0.025));
+    margin: 24px 0;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
     background-color: #111;
 }
 
-/* Se o carrossel ficar muito largo em telas grandes, centraliza na área livre */
-@media (min-width: 1420px) {
-    .carousel-wrapper {
-        margin-left: calc(280px + (100% - 280px - 1080px) / 2);
-    }
-}
-
-/* Esconde os radio buttons de controle */
 .carousel-wrapper input[type="radio"] {
     display: none;
 }
 
-/* Faixa de slides com transição suave (3 slides = 300%) */
 .carousel-track {
     display: flex;
     width: 300%;
@@ -166,7 +182,6 @@ header img {
     transition: transform 0.45s ease-in-out;
 }
 
-/* Cada slide individual (1/3 da faixa = 100% do wrapper) */
 .carousel-slide {
     position: relative;
     flex: 0 0 33.3333%;
@@ -181,7 +196,6 @@ header img {
     display: block;
 }
 
-/* Controle de deslizamento sem rolagem da página */
 #radio-1:checked ~ .carousel-track {
     transform: translateX(0%);
 }
@@ -194,7 +208,6 @@ header img {
     transform: translateX(-66.6666%);
 }
 
-/* Setas de navegação (agora aplicadas às tags <label>) */
 .carousel-arrow {
     position: absolute;
     top: 50%;
@@ -228,7 +241,6 @@ header img {
     right: 16px;
 }
 
-/* Bolinhas de navegação (indicadores) */
 .carousel-dots {
     position: absolute;
     bottom: 16px;
@@ -242,7 +254,6 @@ header img {
     border-radius: 20px;
 }
 
-/* Trocado de ".carousel-dots a" para ".carousel-dots label" */
 .carousel-dots label {
     width: 10px;
     height: 10px;
@@ -257,7 +268,6 @@ header img {
     transform: scale(1.2);
 }
 
-/* Deixa a bolinha do slide atual acesa e levemente maior */
 #radio-1:checked ~ .carousel-dots label[for="radio-1"],
 #radio-2:checked ~ .carousel-dots label[for="radio-2"],
 #radio-3:checked ~ .carousel-dots label[for="radio-3"] {
@@ -318,12 +328,11 @@ footer {
 }
 
 /* =========================================================
-   RESPONSIVIDADE (Tablets, Celulares e Telas Ultrawide)
+   RESPONSIVIDADE (Tablets e Celulares)
    ========================================================= */
 
 /* 1. TABLETS E NOTEBOOKS PEQUENOS (até 992px) */
 @media (max-width: 992px) {
-    /* Reduz a sidebar de 280px para 220px para dar mais espaço ao conteúdo */
     aside {
         width: 220px;
         padding: 65px 15px 15px 15px;
@@ -347,14 +356,13 @@ footer {
     }
 
     .carousel-wrapper {
-        width: calc(95% - 220px);
-        margin: 20px auto 20px calc(220px + ((100% - 220px) * 0.025));
+        width: 100%;
+        margin: 20px 0;
     }
 }
 
 /* 2. TABLETS RETRATO E CELULARES GRANDES (até 768px) */
 @media (max-width: 768px) {
-    /* A barra lateral deixa de ser fixa e entra no fluxo normal da página */
     aside {
         position: static;
         width: 100%;
@@ -362,10 +370,6 @@ footer {
         overflow-y: visible;
         padding: 65px 20px 20px 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
-
-    /* Organiza os integrantes em 2 colunas lado a lado para não criar uma lista gigante */
-    aside {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -390,7 +394,6 @@ footer {
         flex-shrink: 0;
     }
 
-    /* Header, carrossel, conteúdo e footer ocupam 100% da largura */
     header,
     .row,
     footer {
@@ -399,14 +402,14 @@ footer {
     }
 
     header {
-        margin-top: 0; /* Como o aside ficou acima do header, não precisa mais descontar o nav */
+        margin-top: 0;
         height: 240px;
         padding: 40px 20px;
     }
 
     .carousel-wrapper {
-        width: 94%;
-        margin: 20px auto;
+        width: 100%;
+        margin: 20px 0;
         border-radius: 10px;
     }
 
@@ -452,7 +455,6 @@ footer {
         height: 110px;
     }
 
-    /* Volta os integrantes para 1 coluna em telas muito estreitas */
     .participantes {
         width: 100%;
     }
@@ -463,8 +465,8 @@ footer {
     }
 
     .carousel-wrapper {
-        width: 96%;
-        margin: 14px auto;
+        width: 100%;
+        margin: 14px 0;
         border-radius: 8px;
     }
 
@@ -485,6 +487,6 @@ footer {
 
     article .description {
         font-size: 14px;
-        text-align: left; /* Evita "rios" de espaço em branco no texto justificado em telas estreitas */
+        text-align: left;
     }
 }
